@@ -1,0 +1,8 @@
+# Real CSV files hold personal details, so keep them out of Git.
+*-mapped.csv
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV Column Mapper</title>
+  <meta name="description" content="Rename, reorder, and drop CSV columns in your browser, preview the result, and export it. Includes a preset for Simple Follow-up Tracker.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="tool-head">
+    <div>
+      <h1>CSV Column Mapper</h1>
+      <p class="lede">Rename, reorder, and drop columns so a CSV fits the tool you’re importing it into. Your file is read on this device and never uploaded.</p>
+    </div>
+  </header>
+
+  <main>
+    <noscript><p class="alert">This tool needs JavaScript. Turn it on for this page and reload.</p></noscript>
+
+    <section class="panel" aria-labelledby="step-file">
+      <h2 id="step-file"><span class="step">1</span> Choose a CSV file</h2>
+      <div class="drop" id="drop-zone">
+        <p>Drop a <strong>.csv</strong> file here, or</p>
+        <div class="button-row">
+          <button type="button" class="button button--primary" id="choose-button">Choose a CSV file</button>
+          <button type="button" class="button" id="sample-button">Try the sample file</button>
+        </div>
+        <input type="file" id="file-input" accept=".csv,text/csv,text/plain" hidden>
+        <p class="hint">Comma, semicolon, and tab separated files work. Up to 10 MB.</p>
+      </div>
+      <p class="error" id="file-error" role="alert"></p>
+      <p class="file-info" id="file-info" hidden></p>
+    </section>
+
+    <section class="panel" id="map-panel" aria-labelledby="step-map" hidden>
+      <div class="panel-head">
+        <h2 id="step-map"><span class="step">2</span> Map the columns</h2>
+        <label class="check"><input type="checkbox" id="has-header" checked> First row is column names</label>
+      </div>
+
+      <div class="preset">
+        <label for="preset">Preset</label>
+        <select id="preset">
+          <option value="">Keep my columns as they are</option>
+          <option value="simple-followup-tracker">Simple Follow-up Tracker</option>
+        </select>
+        <button type="button" class="button" id="apply-preset">Apply preset</button>
+      </div>
+      <p class="preset-report" id="preset-report" role="status"></p>
+
+      <div class="table-wrap">
+        <table class="data mapping">
+          <thead>
+            <tr>
+              <th scope="col">Export</th>
+              <th scope="col">Column in your file</th>
+              <th scope="col">Name in the new file</th>
+              <th scope="col">Order</th>
+            </tr>
+          </thead>
+          <tbody id="mapping-rows"></tbody>
+        </table>
+      </div>
+      <p class="error" id="mapping-error" role="alert"></p>
+    </section>
+
+    <section class="panel" id="preview-panel" aria-labelledby="step-preview" hidden>
+      <div class="panel-head">
+        <h2 id="step-preview"><span class="step">3</span> Preview and export</h2>
+        <button type="button" class="button button--primary" id="export-button">Export mapped CSV</button>
+      </div>
+      <div class="table-wrap preview-wrap" tabindex="0" role="region" aria-labelledby="step-preview">
+        <table class="data" id="preview-table"></table>
+      </div>
+      <p class="hint" id="preview-note"></p>
+    </section>
+  </main>
+
+  <footer class="tool-foot">
+    <p>Nothing is uploaded or saved: the file is read and changed on this device. Close the tab and it’s gone.</p>
+  </footer>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
